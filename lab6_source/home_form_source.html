@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Exercise: Student Result System</title>
+
+<style>
+*{
+    font-family: consolas;
+}
+
+#header, #main, #content, #formSection {
+    border: 2px solid green;
+    background-color: rgb(236, 236, 236);
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.form-group {
+    width: 60%;
+    margin: 12px auto;
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 18px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: blue;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+#colorInput{
+    width: 50px;
+    height: 50px;
+}
+
+.dark{
+    background-color: rgb(20, 20, 20);
+}
+</style>
+</head>
+
+<body id="page-content">
+
+<div id="header">
+    <h1 id="message">Welcome to Web Programming Class</h1>
+    <h1 id="subjectCode">DITM 2123</h1>
+    <h1 id="subjectName">Web Programming</h1>
+    <div class="form-group">
+        <label for="color">Change Background Color</label>
+        <input type="color" id="colorInput" onchange="changeBgColor()">
+        
+    </div>
+
+    <div class="form-group">
+        <select name="locator" id="locator" onchange="Site(this.value)">
+            <option value="https://www.utem.edu.my/en/">UTeM</option>
+            <option value="https://ftmk.utem.edu.my/web/">FTMK</option>
+            <option value="https://ulearn.utem.edu.my/hub/">ulearn</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <button id="darkMode" onclick="changeMode()">dark mode</button>
+    </div>
+</div>
+
+<div id="formSection">
+    <h3>Student Information Form</h3>
+
+    <form onsubmit="event.preventDefault(); processData();">
+
+        <div class="form-group">
+            <label>Student Name:</label>
+            <input type="text" id="nameInput" required>
+        </div>
+
+        <div class="form-group">
+            <label>Matric Number:</label>
+            <input type="text" id="matricInput" required>
+        </div>
+
+        <div class="form-group">
+            <label>Assignment Mark:</label>
+            <input type="number" id="assignmentInput" min="0" max="100" required>
+        </div>
+
+        <div class="form-group">
+            <label>Lab Test Mark:</label>
+            <input type="number" id="labInput" min="0" max="100" required>
+        </div>
+
+        <div class="form-group">
+            <label>Project Mark:</label>
+            <input type="number" id="projectInput" min="0" max="100" required>
+        </div>
+
+        <div class="form-group">
+            <label>Final Exam Mark:</label>
+            <input type="number" id="finalInput" min="0" max="100" required>
+        </div>
+
+        <button type="submit">Generate Result</button>
+    </form>
+</div>
+
+<!-- STUDENT INFO -->
+<div id="main" class="hidden">
+    <button onclick="toggleContent()">Show/ hide status</button>
+    <button onclick="highlightContent()">Highlight status</button>
+    <p id="name"></p>
+    <p id="matricNo"></p>
+    <p id="assignment"></p>
+    <p id="labTest"></p>
+    <p id="project"></p>
+    <p id="finalExam"></p>
+</div>
+
+<!-- RESULT -->
+<div id="content" class="hidden">
+    
+    <p id="average"></p>
+    <p id="highest"></p>
+    <p id="lowest"></p>
+    <p id="gred"></p>
+    <p id="status"></p>
+    <p id="feedback"></p>
+    <img id="myImage" src="" alt="my image" width="150">
+</div>
+
+<script>
+// ==========================================
+// STUDENT TASK AREA
+// ==========================================
+
+
+function processData(){
+
+    // 1. Get input values
+    let name = document.getElementById("nameInput").value;
+    let matric = document.getElementById("matricInput").value;
+    let assignment = parseFloat(document.getElementById("assignmentInput").value);
+    let lab = parseFloat(document.getElementById("labInput").value);
+    let project = parseFloat(document.getElementById("projectInput").value);
+    let final = parseFloat(document.getElementById("finalInput").value);
+
+    // 2. Show main & content section
+    document.getElementById("main").classList.remove("hidden");
+    document.getElementById("content").classList.remove("hidden");
+
+    // 3. Display student information
+    document.getElementById("name").innerHTML = "name: " + name;
+    document.getElementById("matricNo").innerHTML = "matric number: " + matric;
+    document.getElementById("assignment").innerHTML = "assignment mark: " + assignment;
+    document.getElementById("labTest").innerHTML = "lab test mark: " + lab;
+    document.getElementById("project").innerHTML = "project mark: " + project;
+    document.getElementById("finalExam").innerHTML = "final exam mark: " + final;
+
+    // 4. Calculate:
+    //    - average
+    let average = (assignment + lab + project + final) / 4;
+    //    - highest
+    let highest = Math.max(assignment, lab, project, final);
+    //    - lowest
+    let lowest = Math.min(assignment, lab, project, final);
+
+    
+
+    
+
+
+
+    // 5. Display results
+    document.getElementById("average").innerHTML = "average mark: " + average;
+    document.getElementById("highest").innerHTML = "highest mark: " + highest;
+    document.getElementById("lowest").innerHTML = "lowest mark: " + average;
+    checkGred(average);
+
+    // 6. Get selected color from color picker and Change body background color
+
+    // 7. Show or hide the content section
+
+    // 8. Add or remove highlight effect on content section
+
+    // 9. Add hover effect to content section
+
+
+}
+
+function checkGred(average){
+    let gred;
+    let status;
+    let feedback;
+    if(average < 40){
+        gred = 'F';
+        status = "Fail";
+        feedback = "Im sure you will other things you will good at ;)"
+
+        document.getElementById("status").style.color = "red";
+        document.getElementById("myImage").src = "image/mcmahoncrying.gif";
+    }
+    else{
+        status = "Pass";
+        document.getElementById("status").style.color = "green";
+        document.getElementById("myImage").src = "image/catgood.webp";
+        if(average < 45){
+            gred = 'E';
+            feedback = "I got E";
+            
+        }
+        else if(average < 50){
+            gred = "D";
+            feedback = "I got D";
+        }
+        else if(average < 65){
+            gred = 'C';
+            feedback = "I got C";
+        }
+        else if(average < 80){
+            gred = 'B';
+            feedback = "I got B";
+        }
+        else if(average <= 100){
+            gred = 'A';
+            feedback = "Excellent! I got A";
+        }
+
+    }
+    document.getElementById("gred").innerHTML = "gred: " + gred;
+    document.getElementById("status").innerHTML = "status" + status;
+}
+
+function changeBgColor(){
+    let selectedColor = document.getElementById("colorInput").value;
+    document.getElementById("page-content").style.backgroundColor = selectedColor;
+}
+
+function toggleContent(){
+    document.getElementById("content").classList.toggle("hidden");
+}
+
+function highlightContent(){
+    document.getElementById("content").style.backgroundColor = "lightpink";
+}
+
+function Site(val){
+    location.href = val;
+}
+
+function changeMode(){
+    document.getElementById("page-content").classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
